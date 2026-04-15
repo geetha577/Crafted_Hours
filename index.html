@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crafted Hours — Two Hours. Thoughtfully Crafted.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root{
+  --bg:#FEFCF8;--bg-2:#F7F2EA;--bg-3:#EFE7D8;
+  --text:#2A1F14;--text-2:#6B5B4E;--text-3:#A09080;
+  --accent:#E8724A;--accent-2:#C15B3A;--accent-light:rgba(232,114,74,.12);
+  --gold:#C9973E;--gold-l:rgba(201,151,62,.15);
+  --card:#FFFFFF;--border:#E8DDD0;
+  --shadow:rgba(42,31,20,.07);--shadow-md:rgba(42,31,20,.11);--shadow-lg:rgba(42,31,20,.17);
+  --green:#059669;--green-l:#D1FAE5;
+  --nav-h:68px;--r:16px;--r-sm:10px;--r-xs:6px;
+  --ease:.3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --bg:#181410;--bg-2:#1F1A14;--bg-3:#27211A;
+  --text:#F5EDE0;--text-2:#C4A882;--text-3:#7A6A58;
+  --accent:#F07A55;--accent-2:#E8724A;--accent-light:rgba(240,122,85,.14);
+  --gold:#D4A853;--gold-l:rgba(212,168,83,.13);
+  --card:#241E18;--border:#3A3025;
+  --shadow:rgba(0,0,0,.3);--shadow-md:rgba(0,0,0,.4);--shadow-lg:rgba(0,0,0,.55);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);transition:background var(--ease),color var(--ease);min-height:100vh;overflow-x:hidden;}
+
+/* ── LOADING ── */
+#loading{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s,visibility .6s;}
+#loading.out{opacity:0;visibility:hidden;pointer-events:none;}
+.ld-logo{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;letter-spacing:.05em;color:var(--text);margin-bottom:.4rem;opacity:0;animation:fadeUp .6s .2s forwards;}
+.ld-logo em{color:var(--accent);font-style:italic;}
+.ld-sub{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);margin-bottom:2rem;opacity:0;animation:fadeUp .5s .45s forwards;}
+.ld-bar{width:220px;height:2px;background:var(--border);border-radius:99px;overflow:hidden;}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;animation:ldFill 2s ease forwards;}
+
+/* ── KEYFRAMES ── */
+@keyframes ldFill{from{width:0}to{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideRight{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes ripple{0%{transform:scale(1);opacity:1}100%{transform:scale(1.7);opacity:0}}
+@keyframes marqueeAnim{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes heartPop{0%{transform:scale(1)}40%{transform:scale(1.4)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+
+/* ── AUTH PAGE ── */
+#auth-page{min-height:100vh;display:none;align-items:center;justify-content:center;background:var(--bg-2);padding:2rem;position:relative;overflow:hidden;}
+#auth-page.active{display:flex;}
+#auth-page::before{content:'';position:absolute;top:-15%;right:-8%;width:650px;height:650px;background:radial-gradient(circle,var(--accent-light) 0%,transparent 65%);pointer-events:none;}
+#auth-page::after{content:'';position:absolute;bottom:-15%;left:-8%;width:500px;height:500px;background:radial-gradient(circle,var(--gold-l) 0%,transparent 65%);pointer-events:none;}
+.auth-bg-imgs{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:4px;opacity:.07;pointer-events:none;}
+.auth-bg-imgs img{width:100%;height:100%;object-fit:cover;}
+.auth-box{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:3rem 2.5rem;width:100%;max-width:480px;box-shadow:0 32px 80px var(--shadow-lg);animation:slideUp .55s ease forwards;position:relative;z-index:1;}
+.auth-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;color:var(--text);text-align:center;margin-bottom:.15rem;}
+.auth-logo em{color:var(--accent);}
+.auth-tagline{font-size:.78rem;color:var(--text-3);text-align:center;margin-bottom:2.4rem;letter-spacing:.1em;text-transform:uppercase;}
+.auth-tabs{display:flex;background:var(--bg-2);border-radius:var(--r-sm);padding:4px;margin-bottom:2rem;}
+.auth-tab{flex:1;padding:.62rem;border:none;background:transparent;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;color:var(--text-3);cursor:pointer;transition:all var(--ease);}
+.auth-tab.on{background:var(--card);color:var(--text);box-shadow:0 2px 10px var(--shadow-md);}
+.aform{display:none;}.aform.on{display:block;}
+.fg{margin-bottom:1.2rem;}
+.fg label{display:block;font-size:.75rem;font-weight:600;color:var(--text-2);margin-bottom:.45rem;letter-spacing:.05em;text-transform:uppercase;}
+.fg input{width:100%;padding:.88rem 1.1rem;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.95rem;outline:none;transition:all var(--ease);}
+.fg input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
+.fg input::placeholder{color:var(--text-3);}
+.btn-prim{width:100%;padding:1rem;background:var(--accent);color:#fff;border:none;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all var(--ease);letter-spacing:.02em;}
+.btn-prim:hover{background:var(--accent-2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(232,114,74,.35);}
+.btn-prim:active{transform:translateY(0);}
+.auth-divider{text-align:center;font-size:.8rem;color:var(--text-3);margin:1.5rem 0;position:relative;}
+.auth-divider::before,.auth-divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--border);}
+.auth-divider::before{left:0}.auth-divider::after{right:0}
+.btn-ghost{width:100%;padding:.88rem 1rem;background:transparent;border:1.5px solid var(--border);border-radius:var(--r-sm);color:var(--text-2);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:all var(--ease);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+.auth-err{background:#FEE2E2;color:#DC2626;padding:.7rem 1rem;border-radius:var(--r-sm);font-size:.84rem;margin-bottom:1rem;display:none;border:1px solid #FECACA;}
+.auth-err.on{display:block;}
+
+/* ── MAIN APP ── */
+#app{display:none;min-height:100vh;}
+#app.active{display:block;}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 2rem;z-index:200;transition:background var(--ease),border-color var(--ease),box-shadow var(--ease);}
+.nav.scrolled{box-shadow:0 2px 20px var(--shadow-md);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--text);cursor:pointer;flex-shrink:0;letter-spacing:.01em;display:flex;align-items:center;gap:.4rem;}
+.nav-logo em{color:var(--accent);font-style:italic;}
+.nav-logo-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:none;}
+.nav-links{display:flex;gap:.25rem;margin:0 auto;}
+.nl{padding:.5rem 1rem;border:none;background:transparent;color:var(--text-2);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;border-radius:8px;transition:all var(--ease);}
+.nl:hover{color:var(--text);background:var(--bg-2);}
+.nl.on{color:var(--accent);background:var(--accent-light);}
+.nav-right{display:flex;align-items:center;gap:.6rem;flex-shrink:0;}
+.nbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border);background:transparent;color:var(--text-2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all var(--ease);position:relative;}
+.nbtn:hover{background:var(--bg-2);color:var(--text);}
+.wbadge{position:absolute;top:-3px;right:-3px;width:17px;height:17px;background:var(--accent);color:#fff;font-size:.6rem;font-weight:700;border-radius:50%;display:none;align-items:center;justify-content:center;border:2px solid var(--bg);}
+.wbadge.on{display:flex;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all var(--ease);}
+.mob-nav{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);padding:.75rem 1rem;z-index:199;flex-direction:column;gap:.4rem;animation:fadeIn .2s;box-shadow:0 8px 24px var(--shadow);}
+.mob-nav.on{display:flex;}
+.mob-nl{padding:.78rem 1rem;border:none;background:transparent;color:var(--text-2);font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;border-radius:8px;text-align:left;transition:all var(--ease);}
+.mob-nl:hover{color:var(--text);background:var(--bg-2);}
+
+/* ── PAGES ── */
+.page{display:none;padding-top:var(--nav-h);min-height:100vh;animation:fadeIn .35s ease;}
+.page.on{display:block;}
+
+/* ── HERO ── */
+.hero{min-height:calc(100vh - var(--nav-h));display:flex;align-items:center;padding:4rem 2rem;position:relative;overflow:hidden;background:var(--bg);}
+.hero-bg{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;pointer-events:none;}
+.hero-bg-col{overflow:hidden;opacity:0;}
+.hero-bg-col img{width:100%;height:100%;object-fit:cover;filter:saturate(.65) brightness(.55);}
+.hero-bg-overlay{position:absolute;inset:0;background:linear-gradient(105deg,var(--bg) 45%,rgba(254,252,248,.75) 65%,transparent 90%);}
+[data-theme="dark"] .hero-bg-overlay{background:linear-gradient(105deg,var(--bg) 40%,rgba(24,20,16,.8) 65%,transparent 90%);}
+.hero-inner{max-width:1260px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.42rem 1rem;background:var(--accent-light);color:var(--accent);border-radius:99px;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:1.6rem;animation:slideUp .5s .15s both;border:1px solid rgba(232,114,74,.2);}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5.2vw,5.4rem);font-weight:300;line-height:1.04;color:var(--text);margin-bottom:1.5rem;animation:slideUp .5s .25s both;}
+.hero-title em{font-style:italic;color:var(--accent);}
+.hero-sub{font-size:1.05rem;color:var(--text-2);line-height:1.8;margin-bottom:2.5rem;max-width:460px;font-weight:300;animation:slideUp .5s .35s both;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:slideUp .5s .45s both;}
+.btn-hprim{padding:1rem 2rem;background:var(--accent);color:#fff;border:none;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all var(--ease);letter-spacing:.02em;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-hprim:hover{background:var(--accent-2);transform:translateY(-2px);box-shadow:0 12px 28px rgba(232,114,74,.35);}
+.btn-hsec{padding:1rem 2rem;background:transparent;color:var(--text);border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;cursor:pointer;transition:all var(--ease);}
+.btn-hsec:hover{border-color:var(--text-2);background:var(--bg-2);}
+.hero-stats{display:flex;gap:2.4rem;margin-top:2.8rem;padding-top:2rem;border-top:1px solid var(--border);animation:slideUp .5s .55s both;}
+.stat-item{cursor:default;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:500;line-height:1;color:var(--text);}
+.stat-lbl{font-size:.72rem;color:var(--text-3);letter-spacing:.07em;text-transform:uppercase;margin-top:.2rem;}
+.hero-visual{animation:slideUp .5s .3s both;position:relative;}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto;gap:1rem;}
+.himg{border-radius:var(--r);overflow:hidden;position:relative;box-shadow:0 12px 40px var(--shadow-lg);}
+.himg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s ease;}
+.himg:hover img{transform:scale(1.07);}
+.himg:nth-child(1){grid-row:span 2;height:340px;}
+.himg:nth-child(2){height:160px;}
+.himg:nth-child(3){height:160px;}
+.himg-label{position:absolute;bottom:12px;left:12px;padding:.32rem .8rem;background:rgba(254,252,248,.92);backdrop-filter:blur(12px);border-radius:99px;font-size:.72rem;font-weight:600;color:var(--text);letter-spacing:.02em;}
+.hero-float{position:absolute;top:-16px;right:-16px;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1.2rem;box-shadow:0 10px 32px var(--shadow-lg);animation:slideUp .5s .65s both;z-index:2;}
+.hf-rating{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;color:var(--text);line-height:1;}
+.hf-stars{color:#F59E0B;font-size:.85rem;margin:.1rem 0;}
+.hf-txt{font-size:.72rem;color:var(--text-3);}
+
+/* ── MARQUEE ── */
+.marquee-wrap{overflow:hidden;padding:1.4rem 0;background:var(--accent);position:relative;}
+.marquee-track{display:flex;gap:2.5rem;animation:marqueeAnim 28s linear infinite;white-space:nowrap;}
+.m-item{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:#fff;flex-shrink:0;display:flex;align-items:center;gap:.9rem;}
+.m-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.45);flex-shrink:0;}
+
+/* ── SECTIONS ── */
+.sec{padding:5rem 2rem;max-width:1260px;margin:0 auto;}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.8rem;flex-wrap:wrap;gap:1rem;}
+.sec-label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem;display:flex;align-items:center;gap:.4rem;}
+.sec-label::before{content:'';display:block;width:18px;height:2px;background:var(--accent);border-radius:99px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:400;color:var(--text);line-height:1.1;}
+.sec-link{font-size:.88rem;color:var(--accent);cursor:pointer;font-weight:500;display:flex;align-items:center;gap:.4rem;transition:gap var(--ease);background:none;border:none;padding:.45rem .9rem;border-radius:99px;border:1.5px solid rgba(232,114,74,.3);}
+.sec-link:hover{gap:.8rem;background:var(--accent-light);}
+
+/* ── CATEGORY CARDS ── */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.cat-card{border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all var(--ease);position:relative;height:180px;}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.cat-card:hover img{transform:scale(1.08);}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(42,31,20,.75) 0%,transparent 55%);}
+.cat-card:hover .cat-overlay{background:linear-gradient(to top,rgba(232,114,74,.75) 0%,rgba(42,31,20,.2) 55%);}
+.cat-content{position:absolute;bottom:0;left:0;right:0;padding:1.1rem;}
+.cat-icon{font-size:1.5rem;margin-bottom:.3rem;}
+.cat-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:#fff;margin-bottom:.1rem;}
+.cat-cnt{font-size:.72rem;color:rgba(255,255,255,.72);}
+
+/* ── EXPERIENCE CARDS ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem;}
+.ecard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:all .35s ease;cursor:pointer;}
+.ecard:hover{transform:translateY(-5px);box-shadow:0 24px 50px var(--shadow-lg);border-color:transparent;}
+.ci{height:210px;overflow:hidden;position:relative;}
+.ci img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease;display:block;}
+.ecard:hover .ci img{transform:scale(1.09);}
+.c-cat{position:absolute;top:12px;left:12px;padding:.3rem .8rem;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:99px;font-size:.72rem;font-weight:700;color:var(--text);letter-spacing:.02em;}
+.c-wish{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all var(--ease);}
+.c-wish:hover{transform:scale(1.15);}
+.c-wish.hl{background:#FEE2E2;}
+.c-wish.hl .c-heart{animation:heartPop .35s ease;}
+.c-heart{display:inline-block;}
+.cb{padding:1.3rem;}
+.c-rating{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--text-3);margin-bottom:.4rem;}
+.stars{color:#F59E0B;letter-spacing:1px;}
+.c-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;color:var(--text);margin-bottom:.45rem;line-height:1.2;}
+.c-meta{display:flex;align-items:center;gap:.85rem;font-size:.79rem;color:var(--text-3);margin-bottom:.7rem;flex-wrap:wrap;}
+.c-meta span{display:flex;align-items:center;gap:.25rem;}
+.c-desc{font-size:.83rem;color:var(--text-3);line-height:1.6;margin-bottom:1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.c-foot{display:flex;align-items:center;justify-content:space-between;}
+.c-price{font-size:1.15rem;font-weight:600;color:var(--text);}
+.c-price-orig{font-size:.8rem;color:var(--text-3);text-decoration:line-through;margin-right:.3rem;}
+.c-price span{font-size:.78rem;font-weight:400;color:var(--text-3);}
+.btn-book{padding:.62rem 1.25rem;background:var(--accent);color:#fff;border:none;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:600;cursor:pointer;transition:all var(--ease);}
+.btn-book:hover{background:var(--accent-2);transform:translateY(-1px);}
+
+/* ── HOW IT WORKS ── */
+.hiw-wrap{background:var(--bg-2);padding:5rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.hiw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2rem;max-width:1260px;margin:2rem auto 0;}
+.hiw-step{text-align:center;padding:1.5rem;position:relative;}
+.hiw-step:not(:last-child)::after{content:'→';position:absolute;right:-1rem;top:2.3rem;font-size:1.2rem;color:var(--border);display:none;}
+.hiw-num{width:60px;height:60px;border-radius:50%;background:var(--accent-light);color:var(--accent);font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;border:2px solid rgba(232,114,74,.2);}
+.hiw-icon{font-size:1.5rem;margin-bottom:.4rem;}
+.hiw-step h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--text);margin-bottom:.5rem;}
+.hiw-step p{font-size:.85rem;color:var(--text-3);line-height:1.65;}
+
+/* ── EXP PAGE ── */
+.exp-hdr{background:var(--bg-2);padding:3rem 2rem;border-bottom:1px solid var(--border);}
+.exp-hdr-in{max-width:1260px;margin:0 auto;}
+.srch-row{display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap;}
+.srch-box{flex:1;min-width:240px;position:relative;}
+.srch-box input{width:100%;padding:.88rem 1.2rem .88rem 3rem;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--card);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.95rem;outline:none;transition:all var(--ease);}
+.srch-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
+.srch-box input::placeholder{color:var(--text-3);}
+.srch-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-3);pointer-events:none;font-size:1rem;}
+.voice-btn{padding:.88rem 1.2rem;background:var(--card);border:1.5px solid var(--border);border-radius:var(--r-sm);color:var(--text-2);cursor:pointer;display:flex;align-items:center;gap:.5rem;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;transition:all var(--ease);white-space:nowrap;}
+.voice-btn:hover{border-color:var(--accent);color:var(--accent);}
+.voice-btn.listening{border-color:var(--accent);background:var(--accent-light);color:var(--accent);animation:pulse 1s infinite;}
+.filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem;}
+.ftab{padding:.48rem 1.1rem;border:1.5px solid var(--border);border-radius:99px;background:transparent;color:var(--text-2);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:all var(--ease);}
+.ftab:hover{border-color:var(--accent);color:var(--accent);}
+.ftab.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.exp-body{padding:2.5rem 2rem;max-width:1260px;margin:0 auto;}
+.res-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.8rem;flex-wrap:wrap;gap:.8rem;}
+.res-count{font-size:.88rem;color:var(--text-3);}
+.sort-sel{padding:.5rem 1rem;border:1.5px solid var(--border);border-radius:var(--r-xs);background:var(--card);color:var(--text-2);font-family:'DM Sans',sans-serif;font-size:.84rem;outline:none;cursor:pointer;}
+.no-res{text-align:center;padding:5rem 2rem;color:var(--text-3);}
+.no-res .er{font-size:3.5rem;margin-bottom:1rem;}
+.no-res h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--text-2);margin-bottom:.4rem;}
+
+/* ── DETAIL OVERLAY ── */
+.det-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:700;display:none;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;}
+.det-overlay.on{display:flex;animation:fadeIn .25s;}
+.det-modal{background:var(--card);border-radius:24px;width:100%;max-width:820px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.35);margin:auto;animation:slideUp .35s ease;}
+.det-img{width:100%;height:280px;object-fit:cover;display:block;}
+.det-body{padding:2rem;}
+.det-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem;gap:1rem;}
+.det-info h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:500;color:var(--text);margin-bottom:.4rem;}
+.det-meta{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.85rem;color:var(--text-3);}
+.det-meta span{display:flex;align-items:center;gap:.3rem;}
+.det-price-box{text-align:right;flex-shrink:0;}
+.det-price{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:500;color:var(--text);}
+.det-price-note{font-size:.78rem;color:var(--text-3);}
+.det-desc{font-size:.9rem;color:var(--text-2);line-height:1.75;margin-bottom:1.5rem;}
+.det-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.dtag{padding:.3rem .8rem;background:var(--bg-2);border-radius:99px;font-size:.76rem;color:var(--text-3);border:1px solid var(--border);}
+.det-actions{display:flex;gap:1rem;}
+.det-x{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:none;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all var(--ease);z-index:2;}
+.det-x:hover{background:#fff;transform:scale(1.1);}
+.det-wrapper{position:relative;}
+
+/* ── BOOKING MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(5px);z-index:800;display:none;align-items:center;justify-content:center;padding:1.5rem;}
+.overlay.on{display:flex;animation:fadeIn .25s;}
+.modal{background:var(--card);border-radius:24px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;box-shadow:0 36px 90px rgba(0,0,0,.35);animation:slideUp .3s ease;}
+.modal::-webkit-scrollbar{width:4px;}
+.modal::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;}
+.modal-hdr{padding:1.8rem 1.8rem 0;display:flex;align-items:flex-start;justify-content:space-between;position:sticky;top:0;background:var(--card);z-index:1;border-bottom:1px solid var(--border);padding-bottom:1.2rem;margin-bottom:0;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:500;color:var(--text);}
+.modal-x{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:transparent;color:var(--text-3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all var(--ease);flex-shrink:0;}
+.modal-x:hover{background:var(--bg-2);color:var(--text);}
+.modal-body{padding:1.6rem 1.8rem 1.8rem;}
+.m-exp-row{display:flex;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);align-items:center;}
+.m-exp-img{width:80px;height:80px;border-radius:var(--r-sm);object-fit:cover;flex-shrink:0;}
+.m-exp-info h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;margin-bottom:.25rem;color:var(--text);}
+.m-exp-info p{font-size:.82rem;color:var(--text-3);line-height:1.5;}
+.m-sec-lbl{font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;}
+.m-sec-lbl::before{content:'';flex:0 0 14px;height:2px;background:var(--accent);border-radius:99px;}
+
+/* Date Picker */
+.date-picker{margin-bottom:1.5rem;}
+.date-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;}
+.dp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;}
+.dp-month{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--text);}
+.dp-nav{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);background:transparent;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--text-2);transition:all var(--ease);}
+.dp-nav:hover{background:var(--bg-2);border-color:var(--accent);color:var(--accent);}
+.dp-dow{font-size:.68rem;font-weight:600;color:var(--text-3);text-align:center;padding:.3rem 0;letter-spacing:.04em;}
+.dp-day{aspect-ratio:1;border:none;border-radius:var(--r-xs);background:transparent;font-family:'DM Sans',sans-serif;font-size:.83rem;cursor:pointer;transition:all var(--ease);color:var(--text-2);position:relative;}
+.dp-day:hover:not(.dp-past):not(.dp-empty){background:var(--accent-light);color:var(--accent);}
+.dp-day.dp-today{font-weight:700;color:var(--accent);}
+.dp-day.dp-today::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:4px;height:4px;background:var(--accent);border-radius:50%;}
+.dp-day.dp-sel{background:var(--accent)!important;color:#fff!important;font-weight:600;}
+.dp-day.dp-past{opacity:.3;cursor:not-allowed;}
+.dp-day.dp-empty{pointer-events:none;}
+
+/* Slots */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1.5rem;}
+.slot{padding:.75rem .4rem;border:1.5px solid var(--border);border-radius:var(--r-sm);background:transparent;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;color:var(--text-2);cursor:pointer;transition:all var(--ease);text-align:center;line-height:1.3;}
+.slot:hover{border-color:var(--accent);color:var(--accent);}
+.slot.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.slot.na{opacity:.35;cursor:not-allowed;pointer-events:none;text-decoration:line-through;}
+.price-box{background:var(--bg-2);border-radius:var(--r-sm);padding:1.1rem;margin-bottom:1.5rem;}
+.pr{display:flex;justify-content:space-between;font-size:.88rem;color:var(--text-2);margin-bottom:.45rem;}
+.pr.total{margin-bottom:0;font-weight:600;color:var(--text);font-size:.95rem;padding-top:.6rem;border-top:1px solid var(--border);margin-top:.2rem;}
+.confirm-screen{text-align:center;padding:1.5rem 0;}
+.confirm-ico{width:72px;height:72px;background:var(--green-l);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.4rem;animation:pulse .4s ease;}
+.confirm-title{font-family:'Cormorant Garamond',serif;font-size:1.85rem;color:var(--text);margin-bottom:.6rem;}
+.confirm-txt{font-size:.88rem;color:var(--text-3);line-height:1.7;}
+.confirm-bid{display:inline-block;padding:.4rem 1rem;background:var(--accent-light);color:var(--accent);border-radius:99px;font-size:.82rem;font-weight:600;margin:.6rem 0;}
+.confirm-btns{display:flex;gap:.8rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap;}
+
+/* ── REVIEW FORM ── */
+.review-form-wrap{background:var(--bg-2);border-radius:var(--r);padding:1.4rem;margin-top:1.5rem;}
+.rev-stars-sel{display:flex;gap:.3rem;font-size:1.5rem;cursor:pointer;margin-bottom:1rem;}
+.rev-star{transition:transform var(--ease);filter:grayscale(1);opacity:.4;}
+.rev-star:hover,.rev-star.on{filter:none;opacity:1;transform:scale(1.2);}
+.rev-ta{width:100%;padding:.85rem 1rem;border:1.5px solid var(--border);border-radius:var(--r-sm);background:var(--card);color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;resize:none;height:90px;transition:all var(--ease);}
+.rev-ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light);}
+.rev-ta::placeholder{color:var(--text-3);}
+.btn-rev{padding:.75rem 1.5rem;background:var(--accent);color:#fff;border:none;border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all var(--ease);}
+.btn-rev:hover{background:var(--accent-2);}
+
+/* ── REVIEWS SECTION ── */
+.reviews-bg{background:var(--bg-2);padding:5rem 2rem;border-top:1px solid var(--border);}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.3rem;max-width:1260px;margin:2rem auto 0;}
+.rcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:all var(--ease);}
+.rcard:hover{box-shadow:0 10px 28px var(--shadow-md);transform:translateY(-2px);}
+.r-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.9rem;}
+.r-author{font-weight:600;font-size:.9rem;color:var(--text);margin-bottom:.15rem;}
+.r-exp{font-size:.76rem;color:var(--accent);}
+.r-stars{color:#F59E0B;font-size:.9rem;}
+.r-quote{font-size:.88rem;color:var(--text-2);line-height:1.7;font-style:italic;}
+.r-quote::before{content:'"';font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--accent);line-height:0;vertical-align:-.4rem;margin-right:.1rem;}
+.r-date{font-size:.74rem;color:var(--text-3);margin-top:.7rem;}
+.user-reviews-wrap{max-width:1260px;margin:0 auto;padding:0 2rem 3rem;}
+.user-reviews-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--text);margin-bottom:1.2rem;padding-top:1.5rem;border-top:1px solid var(--border);}
+
+/* ── ORDERS ── */
+.ocard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;display:flex;gap:1.3rem;align-items:flex-start;transition:all var(--ease);}
+.ocard:hover{box-shadow:0 8px 26px var(--shadow-md);}
+.oimg{width:92px;height:92px;border-radius:var(--r-sm);object-fit:cover;flex-shrink:0;}
+.oinfo{flex:1;}
+.o-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:500;color:var(--text);margin-bottom:.3rem;}
+.o-meta{font-size:.82rem;color:var(--text-3);margin-bottom:.6rem;line-height:1.6;}
+.o-status{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .8rem;border-radius:99px;font-size:.74rem;font-weight:700;}
+.s-ok{background:var(--green-l);color:var(--green);}
+.o-price{font-size:1.15rem;font-weight:600;color:var(--text);flex-shrink:0;align-self:center;}
+.orders-list{display:flex;flex-direction:column;gap:1rem;}
+
+/* ── WISHLIST ── */
+.pg-hdr{background:var(--bg-2);padding:3rem 2rem;border-bottom:1px solid var(--border);}
+.pg-hdr-in{max-width:1260px;margin:0 auto;}
+.pg-hdr-in h1{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:400;color:var(--text);}
+.pg-hdr-in p{color:var(--text-3);margin-top:.45rem;font-size:.93rem;}
+
+/* ── PROFILE ── */
+.prof-hdr{background:var(--bg-2);padding:3rem 2rem;border-bottom:1px solid var(--border);}
+.prof-hdr-in{max-width:1260px;margin:0 auto;display:flex;align-items:center;gap:2rem;}
+.avatar{width:90px;height:90px;border-radius:50%;background:var(--accent-light);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:500;color:var(--accent);flex-shrink:0;}
+.prof-name{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:400;color:var(--text);}
+.prof-email{font-size:.88rem;color:var(--text-3);margin-top:.2rem;}
+.prof-stats{display:flex;gap:2.2rem;margin-top:.9rem;flex-wrap:wrap;}
+.ps-num{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:var(--text);}
+.ps-lbl{font-size:.7rem;color:var(--text-3);letter-spacing:.07em;text-transform:uppercase;}
+.prof-sec{max-width:1260px;margin:0 auto;padding:2rem;}
+.prof-sec h2{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:400;color:var(--text);margin-bottom:1.5rem;}
+
+/* ── CONTACT ── */
+.contact-wrap{background:var(--bg-3);padding:5rem 2rem;border-top:1px solid var(--border);}
+.contact-inner{max-width:1260px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.contact-left h2{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--text);margin-bottom:1rem;line-height:1.1;}
+.contact-left h2 em{font-style:italic;color:var(--accent);}
+.contact-left p{color:var(--text-2);font-size:.95rem;line-height:1.75;margin-bottom:2rem;}
+.contact-items{display:flex;flex-direction:column;gap:1rem;}
+.ci-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--card);border-radius:var(--r-sm);border:1px solid var(--border);transition:all var(--ease);}
+.ci-item:hover{border-color:var(--accent);box-shadow:0 4px 16px var(--shadow);}
+.ci-icon{width:44px;height:44px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.ci-txt{font-size:.88rem;color:var(--text-2);}
+.ci-txt strong{display:block;font-size:.78rem;color:var(--text-3);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:.1rem;}
+.contact-form{background:var(--card);border-radius:var(--r);padding:2rem;border:1px solid var(--border);}
+.contact-form h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--text);margin-bottom:1.5rem;}
+
+/* ── FOOTER ── */
+footer{background:var(--text);color:var(--bg-3);padding:3rem 2rem;text-align:center;}
+.foot-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--bg);margin-bottom:.4rem;}
+.foot-logo em{color:var(--accent);}
+.foot-sub{font-size:.8rem;color:rgba(245,237,224,.45);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+.foot-links{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;}
+.foot-links a{font-size:.85rem;color:rgba(245,237,224,.6);text-decoration:none;transition:color var(--ease);cursor:pointer;}
+.foot-links a:hover{color:var(--accent);}
+.foot-copy{font-size:.78rem;color:rgba(245,237,224,.35);}
+
+/* ── EMPTY & GENERIC ── */
+.empty{text-align:center;padding:5rem 2rem;}
+.empty .ei{font-size:3.5rem;margin-bottom:1rem;}
+.empty h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--text);margin-bottom:.5rem;}
+.empty p{color:var(--text-3);margin-bottom:1.5rem;font-size:.93rem;}
+.btn-outline{padding:.78rem 1.6rem;border:1.5px solid var(--accent);border-radius:var(--r-sm);background:transparent;color:var(--accent);font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all var(--ease);}
+.btn-outline:hover{background:var(--accent);color:#fff;}
+
+/* ── VOICE MODAL ── */
+.vmodal{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);z-index:1000;display:none;align-items:center;justify-content:center;}
+.vmodal.on{display:flex;}
+.vbox{background:var(--card);border-radius:24px;padding:3rem;text-align:center;max-width:340px;width:90%;animation:slideUp .3s ease;}
+.vripple{width:84px;height:84px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem;position:relative;}
+.vripple::before,.vripple::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:2px solid var(--accent);animation:ripple 1.6s ease-out infinite;}
+.vripple::after{animation-delay:.8s;}
+.vtitle{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--text);margin-bottom:.4rem;}
+.vsub{font-size:.85rem;color:var(--text-3);margin-bottom:1.2rem;line-height:1.5;}
+.vtranscript{font-size:1rem;color:var(--accent);font-style:italic;min-height:1.5rem;margin-bottom:1.4rem;letter-spacing:.01em;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--text);color:var(--bg);padding:.9rem 1.5rem;border-radius:var(--r-sm);font-size:.88rem;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.4,0,.2,1);max-width:320px;box-shadow:0 10px 30px var(--shadow-lg);display:flex;align-items:center;gap:.6rem;}
+.toast.on{transform:translateY(0);opacity:1;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;}
+::-webkit-scrollbar-thumb:hover{background:var(--text-3);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem;}
+  .hero-bg{opacity:0!important;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-inner{grid-template-columns:1fr;}
+  .hiw-step:not(:last-child)::after{display:none;}
+  .sec-hd{flex-direction:column;align-items:flex-start;gap:.9rem;}
+  .prof-hdr-in{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:600px){
+  .auth-box{padding:2rem 1.5rem;}
+  .slots{grid-template-columns:repeat(2,1fr);}
+  .hero-stats{gap:1.5rem;}
+  .toast{left:1rem;right:1rem;}
+  .hero-btns{flex-direction:column;}
+  .btn-hprim,.btn-hsec{text-align:center;justify-content:center;}
+  .ocard{flex-direction:column;}
+  .oimg{width:100%;height:160px;}
+  .hero-grid{grid-template-columns:1fr 1fr;}
+  .himg:nth-child(1){height:200px;}
+  .himg:nth-child(2){height:95px;}
+  .himg:nth-child(3){height:95px;}
+  .det-modal{border-radius:16px;}
+  .confirm-btns{flex-direction:column;}
+  .confirm-btns .btn-prim,.confirm-btns .btn-outline{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ╔════════════ LOADING ════════════╗ -->
+<div id="loading">
+  <div class="ld-logo">Crafted <em>Hours</em></div>
+  <div class="ld-sub">Two Hours. Thoughtfully Crafted.</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- ╔════════════ AUTH PAGE ════════════╗ -->
+<div id="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo">Crafted <em>Hours</em></div>
+    <div class="auth-tagline">Discover · Book · Create</div>
+    <div class="auth-tabs">
+      <button class="auth-tab on" onclick="authTab('login')">Sign In</button>
+      <button class="auth-tab"    onclick="authTab('signup')">Create Account</button>
+    </div>
+    <!-- Login -->
+    <div id="form-login" class="aform on">
+      <div class="auth-err" id="err-login"></div>
+      <div class="fg"><label>Email Address</label>
+        <input type="email" id="li-email" placeholder="your@email.com" value="demo@craftedh.com"></div>
+      <div class="fg"><label>Password</label>
+        <input type="password" id="li-pass" placeholder="Enter your password" value="password"></div>
+      <button class="btn-prim" onclick="doLogin()">Sign In →</button>
+    </div>
+    <!-- Signup -->
+    <div id="form-signup" class="aform">
+      <div class="auth-err" id="err-signup"></div>
+      <div class="fg"><label>Full Name</label>
+        <input type="text" id="su-name" placeholder="Your full name"></div>
+      <div class="fg"><label>Email Address</label>
+        <input type="email" id="su-email" placeholder="your@email.com"></div>
+      <div class="fg"><label>Password</label>
+        <input type="password" id="su-pass" placeholder="Minimum 6 characters"></div>
+      <button class="btn-prim" onclick="doSignup()">Create My Account →</button>
+    </div>
+    <div class="auth-divider">or continue as guest</div>
+    <button class="btn-ghost" onclick="doGuest()">Browse as Guest ✦</button>
+  </div>
+</div>
+
+<!-- ╔════════════ MAIN APP ════════════╗ -->
+<div id="app">
+
+  <!-- NAV -->
+  <nav class="nav" id="main-nav">
+    <div class="nav-logo" onclick="go('home')">Crafted <em>Hours</em></div>
+    <div class="nav-links">
+      <button class="nl on"  data-p="home"        onclick="go('home')">Home</button>
+      <button class="nl"     data-p="experiences" onclick="go('experiences')">Experiences</button>
+      <button class="nl"     data-p="orders"      onclick="go('orders')">My Bookings</button>
+      <button class="nl"     data-p="profile"     onclick="go('profile')">Profile</button>
+    </div>
+    <div class="nav-right">
+      <button class="nbtn" id="dm-btn" onclick="toggleDark()" title="Dark Mode">🌙</button>
+      <button class="nbtn" onclick="go('wishlist')" title="Wishlist">
+        ❤️<span class="wbadge" id="wbadge">0</span>
+      </button>
+      <button class="nbtn" id="av-btn" onclick="go('profile')" title="Profile">👤</button>
+      <button class="hamburger" onclick="toggleMob()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mob-nav" id="mob-nav">
+    <button class="mob-nl" onclick="go('home')">🏠 Home</button>
+    <button class="mob-nl" onclick="go('experiences')">🎨 Experiences</button>
+    <button class="mob-nl" onclick="go('wishlist')">❤️ Wishlist</button>
+    <button class="mob-nl" onclick="go('orders')">📦 My Bookings</button>
+    <button class="mob-nl" onclick="go('profile')">👤 Profile</button>
+  </div>
+
+  <!-- ════════════ HOME ════════════ -->
+  <div id="pg-home" class="page on">
+
+    <section class="hero">
+      <div class="hero-bg" id="hero-bg">
+        <div class="hero-bg-col"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=75" alt="pottery" loading="lazy"></div>
+        <div class="hero-bg-col"><img src="https://images.unsplash.com/photo-1606222389413-9a9c45e7b42b?w=600&q=75" alt="crochet" loading="lazy"></div>
+        <div class="hero-bg-col"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=75" alt="cooking" loading="lazy"></div>
+      </div>
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-inner">
+        <div>
+          <div class="hero-badge"><span class="hero-badge-dot"></span>Now in Amaravati, India</div>
+          <h1 class="hero-title">Two Hours.<br><em>Thoughtfully</em><br>Crafted.</h1>
+          <p class="hero-sub">Discover curated 2-hour experiences — pottery, music, yoga, cooking & more — crafted to fit perfectly into your day.</p>
+          <div class="hero-btns">
+            <button class="btn-hprim" onclick="go('experiences')">Explore Experiences ✦</button>
+            <button class="btn-hsec" onclick="document.getElementById('hiw-section').scrollIntoView({behavior:'smooth'})">How It Works</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><div class="stat-num">21+</div><div class="stat-lbl">Experiences</div></div>
+            <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-lbl">Avg. Rating</div></div>
+            <div class="stat-item"><div class="stat-num">8k+</div><div class="stat-lbl">Happy Guests</div></div>
+            <div class="stat-item"><div class="stat-num">₹299</div><div class="stat-lbl">Starting at</div></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-float">
+            <div class="hf-rating">4.9</div>
+            <div class="hf-stars">★★★★★</div>
+            <div class="hf-txt">8k+ happy crafters</div>
+          </div>
+          <div class="hero-grid">
+            <div class="himg">
+              <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=80" alt="Pottery" loading="lazy">
+              <div class="himg-label">🏺 Pottery</div>
+            </div>
+            <div class="himg">
+              <img src="https://images.unsplash.com/photo-1606222389413-9a9c45e7b42b?w=600&q=80" alt="Crocheting" loading="lazy">
+              <div class="himg-label">🧶 Crocheting</div>
+            </div>
+            <div class="himg">
+              <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Cooking" loading="lazy">
+              <div class="himg-label">🍜 Cooking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap"><div class="marquee-track" id="mtrack"></div></div>
+
+    <!-- CATEGORIES -->
+    <div class="sec">
+      <div class="sec-hd">
+        <div><div class="sec-label">Browse By</div><h2 class="sec-title">Find Your Craft</h2></div>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="catGo('Art')">
+          <img src="https://images.unsplash.com/photo-1579762715118-a6f1d4b934f1?w=500&q=80" alt="Art" loading="lazy">
+          <div class="cat-overlay"></div>
+          <div class="cat-content"><div class="cat-icon">🎨</div><div class="cat-name">Art & Craft</div><div class="cat-cnt">6 experiences</div></div>
+        </div>
+        <div class="cat-card" onclick="catGo('Music')">
+          <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=500&q=80" alt="Music" loading="lazy">
+          <div class="cat-overlay"></div>
+          <div class="cat-content"><div class="cat-icon">🎵</div><div class="cat-name">Music</div><div class="cat-cnt">3 experiences</div></div>
+        </div>
+        <div class="cat-card" onclick="catGo('Social')">
+          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=500&q=80" alt="Social" loading="lazy">
+          <div class="cat-overlay"></div>
+          <div class="cat-content"><div class="cat-icon">🤝</div><div class="cat-name">Social</div><div class="cat-cnt">3 experiences</div></div>
+        </div>
+        <div class="cat-card" onclick="catGo('Food')">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&q=80" alt="Food" loading="lazy">
+          <div class="cat-overlay"></div>
+          <div class="cat-content"><div class="cat-icon">🍜</div><div class="cat-name">Food & Drink</div><div class="cat-cnt">3 experiences</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURED -->
+    <div class="sec" style="padding-top:0">
+      <div class="sec-hd">
+        <div><div class="sec-label">This Week</div><h2 class="sec-title">Featured Experiences</h2></div>
+        <button class="sec-link" onclick="go('experiences')">View all →</button>
+      </div>
+      <div class="cards" id="feat-cards"></div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="hiw-wrap" id="hiw-section">
+      <div style="max-width:1260px;margin:0 auto;">
+        <div class="sec-hd" style="padding:0;border:none;">
+          <div><div class="sec-label">Simple Process</div><h2 class="sec-title">How Crafted Hours Works</h2></div>
+        </div>
+        <div class="hiw-grid">
+          <div class="hiw-step"><div class="hiw-num">1</div><div class="hiw-icon">🔍</div><h3>Discover</h3><p>Browse 21+ curated experiences across art, music, food & social categories in Amaravati.</p></div>
+          <div class="hiw-step"><div class="hiw-num">2</div><div class="hiw-icon">📅</div><h3>Book</h3><p>Pick your preferred date and time slot. Confirm your spot instantly — no hassle.</p></div>
+          <div class="hiw-step"><div class="hiw-num">3</div><div class="hiw-icon">✨</div><h3>Experience</h3><p>Show up, enjoy a thoughtfully crafted 2-hour session led by passionate experts.</p></div>
+          <div class="hiw-step"><div class="hiw-num">4</div><div class="hiw-icon">⭐</div><h3>Review</h3><p>Rate the experience and share your story to help others discover what they'll love.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REVIEWS SECTION -->
+    <div class="reviews-bg">
+      <div style="max-width:1260px;margin:0 auto;">
+        <div class="sec-hd" style="padding:0;border:none;">
+          <div><div class="sec-label">Testimonials</div><h2 class="sec-title">What Our Crafters Say</h2></div>
+        </div>
+        <div class="reviews-grid" id="static-reviews"></div>
+      </div>
+    </div>
+    <div class="user-reviews-wrap" id="user-reviews-wrap" style="display:none">
+      <div class="user-reviews-title">Community Reviews</div>
+      <div class="reviews-grid" id="user-reviews-list"></div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div class="contact-wrap">
+      <div class="contact-inner">
+        <div class="contact-left">
+          <h2>Let's <em>Connect</em><br>& Create Together</h2>
+          <p>Have questions about a session, want to host your own experience, or just want to say hello? We'd love to hear from you.</p>
+          <div class="contact-items">
+            <div class="ci-item"><div class="ci-icon">📧</div><div class="ci-txt"><strong>Email Us</strong>support@craftedhours.com</div></div>
+            <div class="ci-item"><div class="ci-icon">📞</div><div class="ci-txt"><strong>Call Us</strong>+91 9876543210</div></div>
+            <div class="ci-item"><div class="ci-icon">📍</div><div class="ci-txt"><strong>Find Us</strong>Amaravati, Andhra Pradesh, India</div></div>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3>Send a Message</h3>
+          <div class="fg"><label>Your Name</label><input type="text" id="cf-name" placeholder="Priya Sharma"></div>
+          <div class="fg"><label>Email</label><input type="email" id="cf-email" placeholder="priya@email.com"></div>
+          <div class="fg"><label>Message</label>
+            <textarea class="rev-ta" id="cf-msg" placeholder="Tell us how we can help…" style="height:100px"></textarea>
+          </div>
+          <button class="btn-prim" onclick="sendContact()">Send Message ✦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="foot-logo">Crafted <em>Hours</em></div>
+      <div class="foot-sub">Two Hours. Thoughtfully Crafted.</div>
+      <div class="foot-links">
+        <a onclick="go('experiences')">Experiences</a>
+        <a onclick="go('home');document.getElementById('hiw-section').scrollIntoView({behavior:'smooth'})">How It Works</a>
+        <a onclick="go('profile')">Profile</a>
+        <a>Privacy</a><a>Terms</a>
+      </div>
+      <div class="foot-copy">© 2025 Crafted Hours · Made with ♥ in Amaravati, India</div>
+    </footer>
+  </div>
+
+  <!-- ════════════ EXPERIENCES ════════════ -->
+  <div id="pg-experiences" class="page">
+    <div class="exp-hdr">
+      <div class="exp-hdr-in">
+        <div class="sec-label">Discover</div>
+        <h1 style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:400;color:var(--text);">All Experiences</h1>
+        <div class="srch-row">
+          <div class="srch-box">
+            <span class="srch-icon">🔍</span>
+            <input type="text" id="srch-inp" placeholder="Search pottery, music, yoga…" oninput="doSearch(this.value)">
+          </div>
+          <button class="voice-btn" id="vbtn" onclick="openVoice()">🎤 Voice Search</button>
+        </div>
+        <div class="filter-tabs">
+          <button class="ftab on" onclick="doFilter('all')">All</button>
+          <button class="ftab" onclick="doFilter('Art')">🎨 Art</button>
+          <button class="ftab" onclick="doFilter('Music')">🎵 Music</button>
+          <button class="ftab" onclick="doFilter('Social')">🤝 Social</button>
+          <button class="ftab" onclick="doFilter('Food')">🍜 Food</button>
+        </div>
+      </div>
+    </div>
+    <div class="exp-body">
+      <div class="res-meta">
+        <div class="res-count" id="res-count"></div>
+        <select class="sort-sel" onchange="doSort(this.value)">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+      <div class="cards" id="exp-cards"></div>
+      <div class="no-res" id="no-res" style="display:none">
+        <div class="er">🔍</div><h3>No experiences found</h3><p>Try a different keyword or category filter</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ WISHLIST ════════════ -->
+  <div id="pg-wishlist" class="page">
+    <div class="pg-hdr"><div class="pg-hdr-in">
+      <div class="sec-label">Saved</div>
+      <h1>Your Wishlist</h1><p>Experiences you'd love to try</p>
+    </div></div>
+    <div class="sec" style="padding-top:2rem">
+      <div class="cards" id="wish-cards"></div>
+      <div class="empty" id="wish-empty" style="display:none">
+        <div class="ei">💭</div><h3>Nothing saved yet</h3>
+        <p>Heart an experience to save it here</p>
+        <button class="btn-outline" onclick="go('experiences')">Browse Experiences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ ORDERS ════════════ -->
+  <div id="pg-orders" class="page">
+    <div class="pg-hdr"><div class="pg-hdr-in">
+      <div class="sec-label">History</div>
+      <h1>My Bookings</h1><p>All your upcoming and past experiences</p>
+    </div></div>
+    <div class="prof-sec">
+      <div class="orders-list" id="orders-list"></div>
+      <div class="empty" id="orders-empty" style="display:none">
+        <div class="ei">📅</div><h3>No bookings yet</h3>
+        <p>Your booked experiences will appear here</p>
+        <button class="btn-outline" onclick="go('experiences')">Book an Experience</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════ PROFILE ════════════ -->
+  <div id="pg-profile" class="page">
+    <div class="prof-hdr"><div class="prof-hdr-in">
+      <div class="avatar" id="p-av">A</div>
+      <div>
+        <div class="prof-name" id="p-name">Alex</div>
+        <div class="prof-email" id="p-email">guest@craftedh.com</div>
+        <div class="prof-stats">
+          <div><div class="ps-num" id="p-bk">0</div><div class="ps-lbl">Bookings</div></div>
+          <div><div class="ps-num" id="p-wl">0</div><div class="ps-lbl">Wishlisted</div></div>
+          <div><div class="ps-num" id="p-rv">0</div><div class="ps-lbl">Reviews</div></div>
+          <div><div class="ps-num">2h</div><div class="ps-lbl">Per Session</div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="prof-sec">
+      <h2>Recent Bookings</h2>
+      <div class="orders-list" id="prof-orders"></div>
+      <div class="empty" id="prof-empty" style="display:none;padding:3rem 0">
+        <div class="ei">🌟</div><h3>Your story begins here</h3>
+        <p>Book your first experience and create lasting memories</p>
+        <button class="btn-outline" onclick="go('experiences')">Explore Now</button>
+      </div>
+    </div>
+    <div class="prof-sec" style="padding-top:1.5rem;border-top:1px solid var(--border)">
+      <button onclick="doLogout()" style="padding:.78rem 1.6rem;background:transparent;border:1.5px solid var(--border);border-radius:var(--r-sm);color:var(--text-3);font-family:'DM Sans',sans-serif;font-size:.88rem;cursor:pointer;transition:all var(--ease)" onmouseover="this.style.borderColor='#DC2626';this.style.color='#DC2626'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-3)'">Sign Out</button>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- ╔════════════ DETAIL OVERLAY ════════════╗ -->
+<div class="det-overlay" id="det-overlay">
+  <div class="det-modal det-wrapper" id="det-modal">
+    <button class="det-x" onclick="closeDet()">✕</button>
+    <img id="det-img" class="det-img" src="" alt="">
+    <div class="det-body" id="det-body"></div>
+  </div>
+</div>
+
+<!-- ╔════════════ BOOKING MODAL ════════════╗ -->
+<div class="overlay" id="book-overlay">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="modal-title" id="m-title">Book Your Spot</div>
+      <button class="modal-x" onclick="closeBook()">✕</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<!-- ╔════════════ VOICE MODAL ════════════╗ -->
+<div class="vmodal" id="v-modal">
+  <div class="vbox">
+    <div class="vripple">🎤</div>
+    <div class="vtitle">Listening…</div>
+    <div class="vsub">Try "pottery class", "guitar session" or "yoga"</div>
+    <div class="vtranscript" id="vtxt">—</div>
+    <button class="btn-outline" onclick="closeVoice()">Cancel</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Done</div>
+
+<!-- ╔════════════ JAVASCRIPT ════════════╗ -->
+<script>
+/* ═══════════════════════════════════════
+   DATA
+═══════════════════════════════════════ */
+const EXPS = [
+  // ART
+  {id:1,  title:'Pottery Wheel Studio',      cat:'Art',   price:499, orig:699, r:4.9, rv:132, img:'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&q=80', desc:'Get your hands in clay and throw beautiful forms on the wheel with a guided instructor.', tags:['2 hours','Beginner-friendly','Materials included']},
+  {id:2,  title:'Crocheting Workshop',        cat:'Art',   price:399, orig:549, r:4.8, rv:88,  img:'https://images.unsplash.com/photo-1606222389413-9a9c45e7b42b?w=600&q=80', desc:'Learn the art of crocheting from scratch. You\'ll take home your first finished piece!', tags:['2 hours','All levels','Kit included']},
+  {id:3,  title:'Clay Charm Making',           cat:'Art',   price:299, orig:null, r:4.9, rv:115, img:'https://images.unsplash.com/photo-1631125915902-d8abe9225ff2?w=600&q=80', desc:'Sculpt adorable charms from air-dry clay. Perfect for gifting or keepsakes.', tags:['2 hours','Fun & relaxing','Take home your charms']},
+  {id:4,  title:'Watercolour Painting',        cat:'Art',   price:449, orig:599, r:4.8, rv:97,  img:'https://images.unsplash.com/photo-1579762715118-a6f1d4b934f1?w=600&q=80', desc:'Explore expressive watercolour techniques in a calming studio with a professional artist.', tags:['2 hours','Canvas included','All skill levels']},
+  {id:5,  title:'Photography Walk',            cat:'Art',   price:549, orig:749, r:4.7, rv:76,  img:'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=600&q=80', desc:'Wander through Amaravati\'s beautiful spots while learning composition, light & storytelling.', tags:['2 hours','Outdoor','DSLR or phone']},
+  {id:6,  title:'Bracelet Making Class',       cat:'Art',   price:349, orig:null, r:5.0, rv:201, img:'https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=600&q=80', desc:'Thread, bead & weave your own friendship bracelets using premium materials.', tags:['2 hours','Take home 2 bracelets','Beginner']},
+  // MUSIC
+  {id:7,  title:'Guitar Masterclass',          cat:'Music', price:699, orig:899, r:4.9, rv:88,  img:'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80', desc:'Elevate your playing with expert techniques, chord theory, and musical storytelling.', tags:['2 hours','Guitar provided','All levels']},
+  {id:8,  title:'Violin for Beginners',        cat:'Music', price:799, orig:999, r:4.8, rv:56,  img:'https://images.unsplash.com/photo-1516771317026-14d76f5396e5?w=600&q=80', desc:'A gentle introduction to the violin — posture, bowing, and your first melody.', tags:['2 hours','Violin provided','Beginners only']},
+  {id:9,  title:'Drumming Circle',             cat:'Music', price:449, orig:599, r:4.9, rv:112, img:'https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=600&q=80', desc:'Feel the rhythm come alive in an energetic group drumming session with live instructors.', tags:['2 hours','Group session','No experience needed']},
+  // SOCIAL
+  {id:10, title:'Sunrise Yoga Circle',         cat:'Social',price:299, orig:null, r:5.0, rv:245, img:'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80', desc:'A mindful morning flow with a community of like-minded souls, guided by a certified instructor.', tags:['2 hours','Outdoor','Mat provided']},
+  {id:11, title:'Creative Minds Meetup',        cat:'Social',price:199, orig:null, r:4.7, rv:67,  img:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80', desc:'A casual, structured meetup for curious minds — share ideas, network, and make connections.', tags:['2 hours','Small group','Refreshments included']},
+  {id:12, title:'Weekend Get-Together',         cat:'Social',price:249, orig:null, r:4.8, rv:89,  img:'https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=600&q=80', desc:'Enjoy a warm, curated gathering with games, conversations, and good vibes.', tags:['2 hours','Max 12 people','Indoor & outdoor']},
+  // FOOD
+  {id:13, title:'Street Food Making',          cat:'Food',  price:399, orig:549, r:4.8, rv:143, img:'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80', desc:'Learn to make beloved Indian street snacks from scratch — chaat, panipuri & more!', tags:['2 hours','Ingredients included','Eat what you make']},
+  {id:14, title:'Cooking Masterclass',         cat:'Food',  price:699, orig:899, r:4.9, rv:178, img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80', desc:'Learn pro techniques from a professional chef in a beautifully equipped kitchen studio.', tags:['2 hours','Premium kitchen','Full meal included']},
+  {id:15, title:'Vegetable Carving Art',        cat:'Food',  price:499, orig:649, r:4.7, rv:92,  img:'https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600&q=80', desc:'Transform ordinary vegetables into stunning decorative masterpieces with a skilled carver.', tags:['2 hours','Tools provided','Display-worthy creations']},
+];
+
+const SLOTS = ['9:00 AM','11:00 AM','1:00 PM','3:00 PM','5:00 PM','7:00 PM'];
+const NA_SLOTS = [1, 4];
+const MWORDS = ['🏺 Pottery Wheel','🧶 Crocheting','🎨 Watercolour','🎸 Guitar Masterclass','🥁 Drumming Circle','🧘 Yoga Circle','🍜 Street Food Making','🎻 Violin Sessions','📸 Photography Walk','💐 Bracelet Making','👨‍🍳 Cooking Class','🫙 Clay Charms'];
+const VPHRASES = ['pottery wheel','guitar class','yoga session','watercolour painting','cooking masterclass','street food making','drumming circle','bracelet making'];
+const STATIC_REVIEWS = [
+  {name:'Priya Sharma',    exp:'Pottery Wheel Studio',    stars:5, text:'Absolutely magical experience! The instructor was so patient and encouraging. I made a beautiful bowl and left feeling so calm and proud.',      date:'March 2025'},
+  {name:'Arjun Reddy',     exp:'Guitar Masterclass',      stars:5, text:'I\'ve been wanting to improve my guitar for years. This 2-hour session was the breakthrough I needed. Highly recommend to anyone, beginner or not!', date:'February 2025'},
+  {name:'Sneha Patel',     exp:'Watercolour Painting',    stars:5, text:'The studio was beautiful, the teacher was wonderful, and I genuinely surprised myself. I\'ve hung my painting in the living room!',                  date:'March 2025'},
+  {name:'Vikram Nair',     exp:'Sunrise Yoga Circle',     stars:5, text:'Starting my Saturday with this yoga circle was the best decision. The outdoor setting near the waterfront is just breathtaking.',                  date:'January 2025'},
+  {name:'Ananya Krishnan', exp:'Street Food Making',      stars:4, text:'Super fun and delicious! Learned to make panipuri from scratch and the chaat was restaurant-quality. Loved every minute.',                          date:'March 2025'},
+];
+
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let S = {
+  user: null, dark: false,
+  wl: [], orders: [], userReviews: [],
+  page: 'auth', q: '', filter: 'all', sort: 'default',
+  selExp: null, selSlot: null, selDate: null,
+  calYear: new Date().getFullYear(), calMonth: new Date().getMonth(),
+  revStars: 0,
+};
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading').classList.add('out');
+    document.getElementById('auth-page').classList.add('active');
+    setTimeout(() => document.getElementById('loading').style.display = 'none', 700);
+  }, 2200);
+  buildMarquee();
+  buildStaticReviews();
+  animateHeroBg();
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+function animateHeroBg() {
+  const cols = document.querySelectorAll('.hero-bg-col');
+  cols.forEach((col, i) => {
+    setTimeout(() => {
+      col.style.transition = 'opacity 1.2s ease';
+      col.style.opacity = '1';
+    }, i * 250 + 400);
+  });
+}
+
+/* ═══════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════ */
+function buildMarquee() {
+  const t = document.getElementById('mtrack');
+  const d = [...MWORDS, ...MWORDS];
+  t.innerHTML = d.map(i => `<span class="m-item">${i}<span class="m-dot"></span></span>`).join('');
+}
+
+/* ═══════════════════════════════════════
+   AUTH
+═══════════════════════════════════════ */
+function authTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((el, i) => el.classList.toggle('on', (i===0&&tab==='login')||(i===1&&tab==='signup')));
+  document.getElementById('form-login').classList.toggle('on', tab==='login');
+  document.getElementById('form-signup').classList.toggle('on', tab==='signup');
+  hideErr('err-login'); hideErr('err-signup');
+}
+function showErr(id,msg){const e=document.getElementById(id);e.textContent=msg;e.classList.add('on');}
+function hideErr(id){document.getElementById(id).classList.remove('on');}
+
+function doLogin() {
+  const em=v('li-email'), pw=v('li-pass');
+  if(!em||!pw){showErr('err-login','Please fill in all fields.');return;}
+  if(!em.includes('@')){showErr('err-login','Enter a valid email address.');return;}
+  hideErr('err-login');
+  const raw = em.split('@')[0].replace(/[^a-zA-Z\s]/g,' ').trim();
+  const name = raw.split(/\s+/).map(w=>w?w[0].toUpperCase()+w.slice(1):'').join(' ')||'User';
+  launch({name, email: em});
+}
+function doSignup() {
+  const nm=v('su-name'), em=v('su-email'), pw=v('su-pass');
+  if(!nm||!em||!pw){showErr('err-signup','Please fill in all fields.');return;}
+  if(!em.includes('@')){showErr('err-signup','Enter a valid email address.');return;}
+  if(pw.length<6){showErr('err-signup','Password must be at least 6 characters.');return;}
+  hideErr('err-signup');
+  launch({name: nm, email: em});
+}
+function doGuest(){ launch({name:'Guest', email:'guest@craftedh.com'}); }
+
+function launch(user) {
+  S.user = user;
+  document.getElementById('auth-page').classList.remove('active');
+  document.getElementById('app').classList.add('active');
+  updateProfUI(); renderFeat(); renderExpCards(); go('home');
+  toast(`✨ Welcome, ${user.name.split(' ')[0]}!`);
+}
+function doLogout() {
+  S.user = null;
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('auth-page').classList.add('active');
+  toast('👋 See you again soon!');
+}
+
+/* ═══════════════════════════════════════
+   ROUTING
+═══════════════════════════════════════ */
+function go(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nl[data-p]').forEach(l => l.classList.toggle('on', l.dataset.p===page));
+  const el = document.getElementById(`pg-${page}`);
+  if(el) el.classList.add('on');
+  S.page = page;
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('mob-nav').classList.remove('on');
+  if(page==='wishlist') renderWL();
+  if(page==='orders') renderOrders();
+  if(page==='profile') renderProfile();
+}
+function catGo(cat) {
+  S.filter = cat; S.q = '';
+  go('experiences');
+  setTimeout(() => { doFilter(cat); document.getElementById('srch-inp').value = ''; }, 60);
+}
+function toggleMob(){ document.getElementById('mob-nav').classList.toggle('on'); }
+
+/* ═══════════════════════════════════════
+   DARK MODE
+═══════════════════════════════════════ */
+function toggleDark() {
+  S.dark = !S.dark;
+  document.documentElement.setAttribute('data-theme', S.dark ? 'dark' : '');
+  document.getElementById('dm-btn').textContent = S.dark ? '☀️' : '🌙';
+  toast(S.dark ? '🌙 Dark mode on' : '☀️ Light mode on');
+}
+
+/* ═══════════════════════════════════════
+   CARDS
+═══════════════════════════════════════ */
+function fmtPrice(p){ return '₹' + p.toLocaleString('en-IN'); }
+
+function card(exp, full=false) {
+  const hl = S.wl.includes(exp.id);
+  const orig = exp.orig ? `<span class="c-price-orig">${fmtPrice(exp.orig)}</span>` : '';
+  return `<div class="ecard" onclick="openDet(${exp.id})">
+    <div class="ci">
+      <img src="${exp.img}" alt="${exp.title}" loading="lazy">
+      <span class="c-cat">${exp.cat}</span>
+      <button class="c-wish ${hl?'hl':''}" onclick="toggleWL(event,${exp.id})" title="${hl?'Remove from wishlist':'Save to wishlist'}">
+        <span class="c-heart">${hl?'❤️':'🤍'}</span>
+      </button>
+    </div>
+    <div class="cb">
+      <div class="c-rating"><span class="stars">★★★★★</span>${exp.r} (${exp.rv} reviews)</div>
+      <div class="c-title">${exp.title}</div>
+      <div class="c-meta">
+        <span>⏱️ 2 hours</span>
+        <span>📍 Amaravati</span>
+        <span>👥 Small group</span>
+      </div>
+      ${full ? `<p class="c-desc">${exp.desc}</p>` : ''}
+      <div class="c-foot">
+        <div class="c-price">${orig}${fmtPrice(exp.price)}<span> /person</span></div>
+        <button class="btn-book" onclick="event.stopPropagation();openBook(${exp.id})">Book Now</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderFeat() {
+  document.getElementById('feat-cards').innerHTML = EXPS.slice(0,4).map(e => card(e)).join('');
+}
+
+function renderExpCards() {
+  let list = [...EXPS];
+  if(S.q){ const q = S.q.toLowerCase(); list = list.filter(e => e.title.toLowerCase().includes(q)||e.cat.toLowerCase().includes(q)||e.desc.toLowerCase().includes(q)); }
+  if(S.filter !== 'all') list = list.filter(e => e.cat === S.filter);
+  if(S.sort === 'price-asc') list.sort((a,b)=>a.price-b.price);
+  else if(S.sort === 'price-desc') list.sort((a,b)=>b.price-a.price);
+  else if(S.sort === 'rating') list.sort((a,b)=>b.r-a.r);
+  const el = document.getElementById('exp-cards');
+  const nr = document.getElementById('no-res');
+  const rc = document.getElementById('res-count');
+  if(!list.length){ el.innerHTML=''; nr.style.display='block'; rc.textContent=''; }
+  else { nr.style.display='none'; rc.textContent=`Showing ${list.length} experience${list.length!==1?'s':''}`; el.innerHTML=list.map(e=>card(e,true)).join(''); }
+}
+
+/* ═══════════════════════════════════════
+   DETAIL OVERLAY
+═══════════════════════════════════════ */
+function openDet(id) {
+  const exp = EXPS.find(e=>e.id===id); if(!exp) return;
+  const hl = S.wl.includes(exp.id);
+  const orig = exp.orig ? `<span style="font-size:.85rem;color:var(--text-3);text-decoration:line-through;margin-right:.3rem">${fmtPrice(exp.orig)}</span>` : '';
+  document.getElementById('det-img').src = exp.img;
+  document.getElementById('det-img').alt = exp.title;
+  document.getElementById('det-body').innerHTML = `
+    <div class="det-top">
+      <div class="det-info">
+        <h2>${exp.title}</h2>
+        <div class="det-meta">
+          <span>⏱️ 2 hours</span>
+          <span>📍 Amaravati</span>
+          <span>⭐ ${exp.r} (${exp.rv})</span>
+          <span>🎯 ${exp.cat}</span>
+        </div>
+      </div>
+      <div class="det-price-box">
+        ${orig}<div class="det-price">${fmtPrice(exp.price)}</div>
+        <div class="det-price-note">per person</div>
+      </div>
+    </div>
+    <p class="det-desc">${exp.desc}</p>
+    <div class="det-tags">${exp.tags.map(t=>`<span class="dtag">✦ ${t}</span>`).join('')}</div>
+    <div class="det-actions">
+      <button class="btn-prim" style="flex:1" onclick="closeDet();openBook(${exp.id})">Book This Experience →</button>
+      <button class="btn-ghost" style="width:auto;padding:.9rem 1.2rem" onclick="toggleWL(event,${exp.id});this.textContent=S.wl.includes(${exp.id})?'❤️ Saved':'🤍 Save'">
+        ${hl?'❤️ Saved':'🤍 Save'}
+      </button>
+    </div>`;
+  document.getElementById('det-overlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function closeDet() {
+  document.getElementById('det-overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+/* ═══════════════════════════════════════
+   SEARCH & FILTER & SORT
+═══════════════════════════════════════ */
+function doSearch(q){ S.q = q; renderExpCards(); }
+function doSort(v){ S.sort = v; renderExpCards(); }
+function doFilter(cat) {
+  S.filter = cat;
+  document.querySelectorAll('.ftab').forEach(t => {
+    const lbl = t.textContent.trim();
+    t.classList.toggle('on', (cat==='all' && lbl==='All') || (cat!=='all' && lbl.toLowerCase().includes(cat.toLowerCase())));
+  });
+  renderExpCards();
+}
+
+/* ═══════════════════════════════════════
+   WISHLIST
+═══════════════════════════════════════ */
+function toggleWL(e, id) {
+  e.stopPropagation();
+  if(S.wl.includes(id)){ S.wl = S.wl.filter(x=>x!==id); toast('💔 Removed from wishlist'); }
+  else { S.wl.push(id); toast('❤️ Saved to wishlist!'); }
+  updBadge(); renderFeat(); renderExpCards();
+  if(S.page==='wishlist') renderWL();
+}
+function updBadge() {
+  const b = document.getElementById('wbadge');
+  b.textContent = S.wl.length;
+  b.classList.toggle('on', S.wl.length > 0);
+}
+function renderWL() {
+  const c = document.getElementById('wish-cards'), e = document.getElementById('wish-empty');
+  const list = EXPS.filter(x=>S.wl.includes(x.id));
+  if(!list.length){ c.innerHTML=''; e.style.display='block'; }
+  else { e.style.display='none'; c.innerHTML = list.map(x=>card(x)).join(''); }
+}
+
+/* ═══════════════════════════════════════
+   CALENDAR
+═══════════════════════════════════════ */
+function renderCal() {
+  const y = S.calYear, m = S.calMonth;
+  const now = new Date(), todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
+  const firstDay = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m+1, 0).getDate();
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DOWS = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  let html = `<div class="dp-head">
+    <button class="dp-nav" onclick="calNav(-1)">‹</button>
+    <span class="dp-month">${MONTHS[m]} ${y}</span>
+    <button class="dp-nav" onclick="calNav(1)">›</button>
+  </div><div class="date-grid">`;
+  DOWS.forEach(d => html += `<div class="dp-dow">${d}</div>`);
+  for(let i=0;i<firstDay;i++) html += `<div class="dp-day dp-empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const isPast = (y<todayY)||(y===todayY&&m<todayM)||(y===todayY&&m===todayM&&d<todayD);
+    const isToday = y===todayY&&m===todayM&&d===todayD;
+    const selDate = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isSel = S.selDate===selDate;
+    html += `<button class="dp-day${isPast?' dp-past':''}${isToday?' dp-today':''}${isSel?' dp-sel':''}" onclick="${isPast?'':`pickDate('${selDate}')`}">${d}</button>`;
+  }
+  html += '</div>';
+  return html;
+}
+function calNav(dir) {
+  S.calMonth += dir;
+  if(S.calMonth>11){S.calMonth=0;S.calYear++;}
+  if(S.calMonth<0){S.calMonth=11;S.calYear--;}
+  document.getElementById('cal-wrap').innerHTML = renderCal();
+  checkBookBtn();
+}
+function pickDate(date) {
+  S.selDate = date;
+  document.getElementById('cal-wrap').innerHTML = renderCal();
+  checkBookBtn();
+}
+
+/* ═══════════════════════════════════════
+   BOOKING
+═══════════════════════════════════════ */
+function openBook(id) {
+  const exp = EXPS.find(e=>e.id===id); if(!exp) return;
+  S.selExp = exp; S.selSlot = null; S.selDate = null;
+  S.calYear = new Date().getFullYear(); S.calMonth = new Date().getMonth();
+  document.getElementById('m-title').textContent = 'Book Your Spot';
+  document.getElementById('m-body').innerHTML = buildForm(exp);
+  document.getElementById('book-overlay').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+
+function buildForm(exp) {
+  const slotsHTML = SLOTS.map((s,i) => {
+    const na = NA_SLOTS.includes(i);
+    return `<button class="slot ${na?'na':''}" ${na?'disabled':''} onclick="pickSlot(this,'${s}')">${s}</button>`;
+  }).join('');
+  const tax = Math.round(exp.price * 0.05);
+  return `
+  <div class="m-exp-row">
+    <img class="m-exp-img" src="${exp.img}" alt="${exp.title}">
+    <div class="m-exp-info">
+      <h3>${exp.title}</h3>
+      <p>⏱️ 2 hours &nbsp;·&nbsp; 📍 Amaravati</p>
+      <p style="margin-top:4px;color:var(--accent);font-size:.8rem;font-weight:600">${fmtPrice(exp.price)} per person</p>
+    </div>
+  </div>
+  <div class="m-sec-lbl">Choose a Date</div>
+  <div class="date-picker"><div id="cal-wrap">${renderCal()}</div></div>
+  <div class="m-sec-lbl">Choose a Time Slot</div>
+  <div class="slots">${slotsHTML}</div>
+  <div class="price-box">
+    <div class="pr"><span>Experience fee</span><span>${fmtPrice(exp.price)}</span></div>
+    <div class="pr"><span>GST (5%)</span><span>${fmtPrice(tax)}</span></div>
+    <div class="pr total"><span>Total</span><span>${fmtPrice(exp.price+tax)}</span></div>
+  </div>
+  <button class="btn-prim" id="cbtn" onclick="confirmBook()" disabled style="opacity:.4">Select date & time to continue</button>`;
+}
+
+function checkBookBtn() {
+  const btn = document.getElementById('cbtn');
+  if(!btn) return;
+  const ready = S.selDate && S.selSlot;
+  btn.disabled = !ready;
+  btn.style.opacity = ready ? '1' : '.4';
+  btn.textContent = ready ? 'Confirm Booking →' : 'Select date & time to continue';
+}
+
+function pickSlot(el, slot) {
+  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('on'));
+  el.classList.add('on'); S.selSlot = slot;
+  checkBookBtn();
+}
+
+function confirmBook() {
+  if(!S.selSlot||!S.selDate||!S.selExp) return;
+  const tax = Math.round(S.selExp.price * 0.05);
+  const bk = {...S.selExp, slot:S.selSlot, date:S.selDate, displayDate:formatDate(S.selDate),
+    total:S.selExp.price+tax, bid:'CH'+Math.random().toString(36).slice(2,7).toUpperCase(), status:'confirmed'};
+  S.orders.unshift(bk);
+  document.getElementById('m-title').textContent = 'Booking Confirmed! 🎉';
+  document.getElementById('m-body').innerHTML = buildConfirm(bk);
+  updateProfUI();
+  toast('🎉 Booking confirmed!');
+}
+
+function buildConfirm(bk) {
+  return `<div class="confirm-screen">
+    <div class="confirm-ico">✓</div>
+    <div class="confirm-title">You're In!</div>
+    <p class="confirm-txt"><strong>${bk.title}</strong></p>
+    <p class="confirm-txt" style="margin-top:.35rem">📅 ${bk.displayDate} &nbsp;·&nbsp; 🕐 ${bk.slot}</p>
+    <div class="confirm-bid">${bk.bid}</div>
+    <p class="confirm-txt" style="color:var(--text-3)">Confirmation sent to<br><strong>${S.user?.email}</strong></p>
+    <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-2);border-radius:var(--r-sm);text-align:left">
+      <div style="font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:.7rem">Share Your Review</div>
+      <div class="rev-stars-sel" id="rev-stars-sel">
+        ${'★'.repeat(5).split('').map((_,i)=>`<span class="rev-star" data-i="${i+1}" onclick="setRevStar(${i+1})">★</span>`).join('')}
+      </div>
+      <textarea class="rev-ta" id="rev-txt" placeholder="How was your experience? Share your thoughts…" style="margin-bottom:.8rem"></textarea>
+      <button class="btn-rev" onclick="submitReview(${bk.id})">Post Review</button>
+    </div>
+    <div class="confirm-btns">
+      <button class="btn-prim" style="flex:none;padding:.78rem 1.6rem" onclick="closeBook();go('orders')">View My Bookings</button>
+      <button class="btn-outline" onclick="closeBook()">Continue Exploring</button>
+    </div>
+  </div>`;
+}
+
+function formatDate(dateStr) {
+  if(!dateStr) return '';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-IN', {weekday:'short', month:'long', day:'numeric', year:'numeric'});
+}
+
+function closeBook() {
+  document.getElementById('book-overlay').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+/* ═══════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════ */
+function setRevStar(n) {
+  S.revStars = n;
+  document.querySelectorAll('.rev-star').forEach((s,i)=>s.classList.toggle('on', i<n));
+}
+
+function submitReview(expId) {
+  const txt = document.getElementById('rev-txt')?.value.trim();
+  if(!S.revStars){ toast('⭐ Please select a star rating first'); return; }
+  if(!txt){ toast('✏️ Please write a short review'); return; }
+  const exp = EXPS.find(e=>e.id===expId);
+  S.userReviews.push({
+    name: S.user?.name || 'Guest',
+    exp: exp?.title || 'Experience',
+    stars: S.revStars,
+    text: txt,
+    date: new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'}),
+  });
+  S.revStars = 0;
+  renderUserReviews();
+  updateProfUI();
+  toast('⭐ Review posted! Thank you!');
+  // replace review section with thank you
+  const wrap = document.getElementById('m-body').querySelector('[style*="bg-2"]');
+  if(wrap) wrap.innerHTML = '<div style="text-align:center;padding:.8rem;color:var(--green);font-weight:600">✓ Review submitted! Thank you ❤️</div>';
+}
+
+function buildStaticReviews() {
+  document.getElementById('static-reviews').innerHTML = STATIC_REVIEWS.map(r=>rCard(r)).join('');
+}
+function renderUserReviews() {
+  const w = document.getElementById('user-reviews-wrap');
+  const l = document.getElementById('user-reviews-list');
+  if(!S.userReviews.length){ w.style.display='none'; return; }
+  w.style.display='block';
+  l.innerHTML = S.userReviews.map(r=>rCard(r)).join('');
+}
+function rCard(r) {
+  return `<div class="rcard">
+    <div class="r-top">
+      <div><div class="r-author">${r.name}</div><div class="r-exp">${r.exp}</div></div>
+      <div class="r-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+    </div>
+    <div class="r-quote">${r.text}</div>
+    <div class="r-date">${r.date}</div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════
+   ORDERS
+═══════════════════════════════════════ */
+function oCard(o) {
+  return `<div class="ocard">
+    <img class="oimg" src="${o.img}" alt="${o.title}" loading="lazy">
+    <div class="oinfo">
+      <div class="o-title">${o.title}</div>
+      <div class="o-meta">📅 ${o.displayDate} &nbsp;·&nbsp; 🕐 ${o.slot}<br>Booking ID: <strong>${o.bid}</strong></div>
+      <span class="o-status s-ok">✓ Confirmed</span>
+    </div>
+    <div class="o-price">${fmtPrice(o.total)}</div>
+  </div>`;
+}
+function renderOrders() {
+  const c=document.getElementById('orders-list'), e=document.getElementById('orders-empty');
+  if(!S.orders.length){ c.innerHTML=''; e.style.display='block'; }
+  else { e.style.display='none'; c.innerHTML=S.orders.map(oCard).join(''); }
+}
+
+/* ═══════════════════════════════════════
+   PROFILE
+═══════════════════════════════════════ */
+function updateProfUI() {
+  if(!S.user) return;
+  const i = S.user.name.charAt(0).toUpperCase();
+  set('p-av',i); set('p-name',S.user.name); set('p-email',S.user.email);
+  set('p-bk',S.orders.length); set('p-wl',S.wl.length); set('p-rv',S.userReviews.length);
+  const btn = document.getElementById('av-btn');
+  btn.textContent = i;
+  btn.style.fontFamily = "'Cormorant Garamond',serif";
+  btn.style.fontWeight = '600'; btn.style.fontSize = '1.05rem';
+}
+function renderProfile() {
+  set('p-bk',S.orders.length); set('p-wl',S.wl.length); set('p-rv',S.userReviews.length);
+  const c=document.getElementById('prof-orders'), e=document.getElementById('prof-empty');
+  const rec = S.orders.slice(0,3);
+  if(!rec.length){ c.innerHTML=''; e.style.display='block'; }
+  else { e.style.display='none'; c.innerHTML=rec.map(oCard).join(''); }
+}
+
+/* ═══════════════════════════════════════
+   VOICE SEARCH
+═══════════════════════════════════════ */
+let vtimer = null;
+function openVoice() {
+  document.getElementById('v-modal').classList.add('on');
+  document.getElementById('vtxt').textContent = '—';
+  const phrase = VPHRASES[Math.floor(Math.random()*VPHRASES.length)];
+  let i=0;
+  vtimer = setInterval(()=>{
+    i++;
+    document.getElementById('vtxt').textContent = `"${phrase.slice(0,i)}…"`;
+    if(i>=phrase.length){
+      clearInterval(vtimer);
+      setTimeout(()=>{
+        closeVoice();
+        document.getElementById('srch-inp').value = phrase;
+        S.q = phrase; go('experiences');
+        setTimeout(renderExpCards, 80);
+        toast(`🎤 Searching: "${phrase}"`);
+      }, 700);
+    }
+  }, 75);
+}
+function closeVoice(){ clearInterval(vtimer); document.getElementById('v-modal').classList.remove('on'); }
+
+/* ═══════════════════════════════════════
+   CONTACT FORM
+═══════════════════════════════════════ */
+function sendContact() {
+  const nm=document.getElementById('cf-name').value.trim();
+  const em=document.getElementById('cf-email').value.trim();
+  const mg=document.getElementById('cf-msg').value.trim();
+  if(!nm||!em||!mg){ toast('✏️ Please fill in all fields'); return; }
+  document.getElementById('cf-name').value='';
+  document.getElementById('cf-email').value='';
+  document.getElementById('cf-msg').value='';
+  toast('📧 Message sent! We\'ll get back to you soon.');
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+let tTimer=null;
+function toast(msg) {
+  clearTimeout(tTimer);
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('on');
+  tTimer=setTimeout(()=>el.classList.remove('on'),3200);
+}
+
+/* ═══════════════════════════════════════
+   UTILS
+═══════════════════════════════════════ */
+function v(id){ return document.getElementById(id)?.value.trim()||''; }
+function set(id,txt){ const el=document.getElementById(id); if(el)el.textContent=txt; }
+
+/* ═══════════════════════════════════════
+   EVENT LISTENERS
+═══════════════════════════════════════ */
+document.getElementById('book-overlay').addEventListener('click', e=>{ if(e.target===e.currentTarget)closeBook(); });
+document.getElementById('det-overlay').addEventListener('click', e=>{ if(e.target===e.currentTarget)closeDet(); });
+document.getElementById('v-modal').addEventListener('click', e=>{ if(e.target===e.currentTarget)closeVoice(); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeBook(); closeDet(); closeVoice(); }
+  if(e.key==='Enter'&&document.getElementById('auth-page').classList.contains('active')){
+    if(document.getElementById('form-login').classList.contains('on')) doLogin();
+    else doSignup();
+  }
+});
+</script>
+</body>
+</html>
